@@ -1850,7 +1850,7 @@ function previewPO(isBlank, fromHistory) {
     const dateVal = document.getElementById('po-inp-date').value || new Date().toISOString().split('T')[0];
     const delDateVal = document.getElementById('po-inp-delivery-date').value || dateVal;
 
-    const vendor = isBlank ? '___________________________________________' : (document.getElementById('po-inp-vendor').value || 'M/S Eastern Electrical Traders');
+    const vendor = isBlank ? '___________________________________________' : (document.getElementById('po-inp-vendor').value || 'Vendor / Supplier');
     const vendorAddress = isBlank ? '___________________________________________' : (document.getElementById('po-inp-vendor-address').value || EMDASH);
     const vendorPhone = isBlank ? '_________________________' : (document.getElementById('po-inp-vendor-phone').value || EMDASH);
     const vendorGstin = isBlank ? '_________________________' : (document.getElementById('po-inp-vendor-gstin').value || EMDASH);
@@ -2744,7 +2744,7 @@ function previewCommercialDoc(fromHistory) {
     const dueDateVal = document.getElementById('doc-inp-due-date').value || dateVal;
     const refNo = document.getElementById('doc-inp-ref').value || EMDASH;
 
-    const client = document.getElementById('doc-inp-client').value || 'Client / M/S Construction';
+    const client = document.getElementById('doc-inp-client').value || 'Client';
     const address = document.getElementById('doc-inp-address').value || EMDASH;
     const phone = document.getElementById('doc-inp-phone').value || EMDASH;
     const gstin = document.getElementById('doc-inp-gstin').value || EMDASH;
@@ -4336,7 +4336,7 @@ function loadSummaryFromCurrentActiveConfig() {
     document.getElementById('summary-inp-client').value = document.getElementById('inp-client').value || 'Client';
     document.getElementById('summary-inp-project').value = document.getElementById('inp-project').value || 'Project';
     document.getElementById('summary-inp-address').value = document.getElementById('inp-address').value || '';
-    document.getElementById('summary-inp-quoteno').value = document.getElementById('inp-quoteno').value || 'AE/QT/2026/801';
+    document.getElementById('summary-inp-quoteno').value = document.getElementById('inp-quoteno').value || generateNextDocNo(`AE/QT/${new Date().getFullYear()}/`, 'summary3p');
     document.getElementById('summary-inp-date').value = document.getElementById('inp-date').value || new Date().toISOString().split('T')[0];
     document.getElementById('summary-inp-units').value = document.getElementById('inp-units').value || 1;
 
@@ -4352,7 +4352,7 @@ function loadKnownSummaryClient(clientName) {
             document.getElementById('summary-inp-client').value = match.formData.client || clientName;
             document.getElementById('summary-inp-project').value = match.formData.project || 'Residential Project';
             document.getElementById('summary-inp-address').value = match.formData.address || '';
-            document.getElementById('summary-inp-quoteno').value = match.formData.quoteno || 'AE/QT/2026/801';
+            document.getElementById('summary-inp-quoteno').value = match.formData.quoteno || generateNextDocNo(`AE/QT/${new Date().getFullYear()}/`, 'summary3p');
             document.getElementById('summary-inp-date').value = match.formData.date || new Date().toISOString().split('T')[0];
             document.getElementById('summary-inp-units').value = match.formData.units || 1;
         } else {
@@ -5230,7 +5230,7 @@ function generateThreePageSummaryQuotation(fromHistory) {
     const client = document.getElementById('summary-inp-client').value || 'Client';
     const project = document.getElementById('summary-inp-project').value || 'Project';
     const address = document.getElementById('summary-inp-address').value || EMDASH;
-    const quoteno = document.getElementById('summary-inp-quoteno').value || 'AE/QT/2026/801';
+    const quoteno = document.getElementById('summary-inp-quoteno').value || generateNextDocNo(`AE/QT/${new Date().getFullYear()}/`, 'summary3p');
     const dateVal = document.getElementById('summary-inp-date').value || new Date().toISOString().split('T')[0];
     const units = parseInt(document.getElementById('summary-inp-units').value) || 1;
 
