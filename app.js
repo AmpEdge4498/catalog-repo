@@ -501,21 +501,69 @@ function renderCategoryHighlights(catKey) {
     }
 }
 
-// Read-only helper: computes next unique document number from existing history without modifying history
-function generateNextDocNo(prefix, type) {
-    let maxSeq = 0;
-    try {
-        const list = getHistory();
+// Persistent serial sequence store (separate key — NEVER touches ampedge_quotation_history)
+const DOC_SEQ_STORAGE_KEY = 'ampedge_doc_seq_map';
+const QUOTATION_SEQ_TYPES = ['service', 'summary3p', 'materials'];
+
+function getSeqBucket(type) {
+    if (!type || QUOTATION_SEQ_TYPES.includes(type)) return 'quotation';
+    return type;
+}
+
+function extractDocSequence(docNo, prefix) {
+    const str = String(docNo || '').trim();
+    if (!str || str === '—' || str === '-') return 0;
+    if (prefix) {
         const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const re = new RegExp('^' + escaped + '(\\d+)');
+        const m = str.match(re);
+        if (m) return parseInt(m[1], 10) || 0;
+    }
+    // Match AE/QT/YYYY/NNN... or AE/MAT/YYYY/NNN... or AMP/XXX/YYYY/NNN...
+    const std = str.match(/^[A-Za-z]+\/[A-Za-z]+\/\d{4}\/(\d+)/);
+    if (std) return parseInt(std[1], 10) || 0;
+    // Fallback: last numeric group (e.g., AME-MAT-012)
+    const fallback = str.match(/(\d+)(?:\D*)$/);
+    return fallback ? (parseInt(fallback[1], 10) || 0) : 0;
+}
+
+function readSeqMap() {
+    try {
+        const raw = localStorage.getItem(DOC_SEQ_STORAGE_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        return (map && typeof map === 'object') ? map : {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function recordDocSequence(type, docNo) {
+    const bucket = getSeqBucket(type);
+    const seq = extractDocSequence(docNo);
+    if (seq <= 0) return;
+    try {
+        const map = readSeqMap();
+        const prev = parseInt(map[bucket], 10) || 0;
+        if (seq > prev) {
+            map[bucket] = seq;
+            localStorage.setItem(DOC_SEQ_STORAGE_KEY, JSON.stringify(map));
+        }
+    } catch (e) {}
+}
+
+// Read-only helper: computes next continuous serial number across saved history & persistent counter
+// All quotation types (service categories: House, 1BHK-4BHK, Apartment, Office, Industrial + materials + summary3p)
+// share ONE unified serial sequence so whichever section you open next always gets lastSerial + 1.
+function generateNextDocNo(prefix, type) {
+    const bucket = getSeqBucket(type);
+    const map = readSeqMap();
+    let maxSeq = parseInt(map[bucket], 10) || 0;
+    try {
+        const list = getHistory();
         list.forEach(h => {
-            if (type && h.type !== type) return;
-            const docNo = String(h.docNo || '').trim();
-            const m = docNo.match(re);
-            if (m) {
-                const n = parseInt(m[1], 10);
-                if (!isNaN(n) && n > maxSeq) maxSeq = n;
-            }
+            if (getSeqBucket(h.type) !== bucket) return;
+            const n = extractDocSequence(h.docNo, bucket === 'quotation' ? null : prefix);
+            if (!isNaN(n) && n > maxSeq) maxSeq = n;
         });
     } catch (e) {}
     return prefix + String(maxSeq + 1).padStart(3, '0');
@@ -2243,6 +2291,7 @@ function saveToHistory(record) {
         if (filtered.length > 60) filtered.pop();
         
         localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(filtered));
+        recordDocSequence(record.type, record.docNo);
         renderHistoryTable(currentHistoryFilter);
     } catch (e) {
         console.error('Failed to save to history:', e);
