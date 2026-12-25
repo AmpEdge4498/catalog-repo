@@ -410,6 +410,131 @@ const CATALOG = {
     }
 };
 
+// ====== CATEGORY-SPECIFIC CONSTANT HIGHLIGHTS ======
+// Shown & highlighted ONLY for the specified category (never alters other sections)
+const CATEGORY_HIGHLIGHTS = {
+    house: {
+        title: "SPECIAL INCLUDED BENEFITS — INDEPENDENT HOUSE",
+        items: [
+            { icon: "fa-shield-halved", value: "1.5 Years Full Warranty" },
+            { icon: "fa-truck-fast", value: "Free Delivery on Materials Purchase" },
+            { icon: "fa-percent", value: "Major Discount on AMC Purchase" },
+            { icon: "fa-tags", value: "Service Discount on Both Materials & Service Purchase" },
+            { icon: "fa-compass-drafting", value: "Full Wiring with Drawing" },
+            { icon: "fa-broom", value: "Clear Work" },
+            { icon: "fa-headset", value: "End-to-End Customer Support" },
+            { icon: "fa-eye", value: "Full-on Transparency" },
+            { icon: "fa-clock", value: "On-Time Work Completion" },
+            { icon: "fa-house-signal", value: "Smart Home Support" },
+            { icon: "fa-certificate", value: "100% Genuine Material" },
+            { icon: "fa-award", value: "One Place All Warranty" }
+        ]
+    }
+};
+
+function renderCategoryHighlights(catKey) {
+    const cfg = CATEGORY_HIGHLIGHTS[catKey];
+    const formBanner = document.getElementById('category-highlights-preview');
+    const coverBox = document.getElementById('pdf-cover-highlights');
+    const termsBox = document.getElementById('pdf-terms-highlights');
+
+    if (!cfg || !cfg.items || cfg.items.length === 0) {
+        if (formBanner) { formBanner.style.display = 'none'; formBanner.innerHTML = ''; }
+        if (coverBox) { coverBox.style.display = 'none'; coverBox.innerHTML = ''; }
+        if (termsBox) { termsBox.style.display = 'none'; termsBox.innerHTML = ''; }
+        return;
+    }
+
+    // Form preview banner (Step 2)
+    if (formBanner) {
+        const pills = cfg.items.map((it, i) =>
+            `<div style="display:flex;align-items:center;gap:7px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.5);color:#ecfdf5;padding:6px 10px;border-radius:7px;font-size:.78rem;font-weight:600;line-height:1.25;">
+                <span style="min-width:19px;height:19px;border-radius:50%;background:#10b981;color:#fff;font-size:.66rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${i + 1}</span>
+                <i class="fa-solid ${it.icon}" style="color:#6ee7b7;font-size:.78rem;"></i>
+                <span>${it.value}</span>
+            </div>`
+        ).join('');
+        formBanner.style.display = 'block';
+        formBanner.innerHTML = `
+            <div style="background:linear-gradient(135deg,rgba(16,185,129,.11),rgba(245,158,11,.08));border:1.5px solid #10b981;border-radius:10px;padding:12px 16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                    <div style="display:flex;align-items:center;gap:8px;color:#ecfdf5;font-weight:800;font-size:.86rem;letter-spacing:.3px;">
+                        <i class="fa-solid fa-star" style="color:#fbbf24;"></i> ${cfg.title}
+                    </div>
+                    <span style="font-size:.72rem;font-weight:600;color:#a7f3d0;background:rgba(16,185,129,.18);padding:2px 9px;border-radius:999px;">Constant &amp; Highlighted in PDF (${cfg.items.length} Points)</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;">${pills}</div>
+            </div>
+        `;
+    }
+
+    // Highlighted PDF compact 3-column grid (fits cleanly on both Cover & Terms A4 pages)
+    const buildPdfGrid = (compact) => {
+        const pad = compact ? '5px 7px' : '6px 9px';
+        const fSize = compact ? '.61rem' : '.67rem';
+        const iconSz = compact ? '18px' : '21px';
+        const iconFs = compact ? '.56rem' : '.64rem';
+        const gap = compact ? '5px' : '6px';
+        const cards = cfg.items.map((it, i) =>
+            `<div style="display:flex;align-items:center;gap:6px;background:#ffffff;border:1.2px solid #10b981;border-radius:5px;padding:${pad};">
+                <span style="min-width:${iconSz};height:${iconSz};border-radius:50%;background:#059669;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:${iconFs};font-weight:800;flex-shrink:0;">${i + 1}</span>
+                <span style="font-size:${fSize};font-weight:700;color:#0f172a;line-height:1.2;">${it.value}</span>
+            </div>`
+        ).join('');
+        return `
+            <div style="background:linear-gradient(135deg,#ecfdf5 0%,#fefce8 100%);border:2px solid #059669;border-radius:8px;padding:${compact ? '8px 10px' : '10px 12px'};">
+                <div style="font-size:${compact ? '.62rem' : '.68rem'};font-weight:800;color:#065f46;text-transform:uppercase;letter-spacing:.7px;margin-bottom:${compact ? '6px' : '8px'};display:flex;align-items:center;gap:6px;">
+                    <i class="fa-solid fa-star" style="color:#d97706;"></i> ${cfg.title}
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:${gap};">${cards}</div>
+            </div>
+        `;
+    };
+
+    if (coverBox) {
+        coverBox.style.display = 'block';
+        coverBox.innerHTML = buildPdfGrid(false);
+    }
+    if (termsBox) {
+        termsBox.style.display = 'block';
+        termsBox.innerHTML = buildPdfGrid(true);
+    }
+}
+
+// Read-only helper: computes next unique document number from existing history without modifying history
+function generateNextDocNo(prefix, type) {
+    let maxSeq = 0;
+    try {
+        const list = getHistory();
+        const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('^' + escaped + '(\\d+)');
+        list.forEach(h => {
+            if (type && h.type !== type) return;
+            const docNo = String(h.docNo || '').trim();
+            const m = docNo.match(re);
+            if (m) {
+                const n = parseInt(m[1], 10);
+                if (!isNaN(n) && n > maxSeq) maxSeq = n;
+            }
+        });
+    } catch (e) {}
+    return prefix + String(maxSeq + 1).padStart(3, '0');
+}
+
+function getTodayDateStr() {
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    return `${today.getFullYear()}-${mm}-${dd}`;
+}
+
+function getOffsetDateStr(days) {
+    const d = new Date(Date.now() + days * 86400000);
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
 // ====== APPLICATION STATE ======
 let currentCategory = null;
 let configItems = []; // { name, unit, rate, qty }
@@ -424,17 +549,53 @@ function goToStep(n) {
 function selectCategory(key) {
     currentCategory = key;
     const cat = CATALOG[key];
-    
-    // Set badge
+    if (!cat) return;
+
+    // Set badge text & icon
     document.getElementById('badge-text').textContent = cat.label;
+    const badgeIcon = document.querySelector('#selected-badge i');
+    if (badgeIcon && cat.icon) {
+        badgeIcon.className = `fa-solid ${cat.icon}`;
+    }
+
+    // Fresh form state so previous customer data never leaks across sections
+    const year = new Date().getFullYear();
+    const clientEl = document.getElementById('inp-client');
+    const projEl = document.getElementById('inp-project');
+    const addrEl = document.getElementById('inp-address');
+    const quoteEl = document.getElementById('inp-quoteno');
+    const discEl = document.getElementById('inp-discount');
+    const ms1El = document.getElementById('inp-ms1-pct');
+    const ms2El = document.getElementById('inp-ms2-pct');
+    const ms3El = document.getElementById('inp-ms3-pct');
+    const termsEl = document.getElementById('inp-terms');
+
+    if (clientEl) clientEl.value = '';
+    if (projEl) projEl.value = '';
+    if (addrEl) addrEl.value = '';
+    if (quoteEl) quoteEl.value = generateNextDocNo(`AE/QT/${year}/`, 'service');
+    if (discEl) discEl.value = '0';
+    if (ms1El) ms1El.value = '30';
+    if (ms2El) ms2El.value = '40';
+    if (ms3El) ms3El.value = '30';
+
+    if (termsEl) {
+        let baseTerms = termsEl.defaultValue || termsEl.value;
+        if (key === 'house') {
+            baseTerms = baseTerms.replace(
+                /• Workmanship Warranty:.*$/m,
+                '• Warranty: 1.5 Years Full Warranty on installation workmanship.'
+            );
+            if (!/free delivery/i.test(baseTerms)) {
+                baseTerms += '\n• Delivery: Free Delivery on Materials Purchase.';
+            }
+        }
+        termsEl.value = baseTerms;
+    }
+
     document.getElementById('inp-units').value = cat.defaultUnits;
-    
-    // Set date
-    const today = new Date();
-    const dd = String(today.getDate()).padStart(2,'0');
-    const mm = String(today.getMonth()+1).padStart(2,'0');
-    document.getElementById('inp-date').value = `${today.getFullYear()}-${mm}-${dd}`;
-    
+    document.getElementById('inp-date').value = getTodayDateStr();
+
     // Clone items into configItems with default qty=0, discount=0
     configItems = cat.items.map(item => ({
         name: item.name,
@@ -443,7 +604,8 @@ function selectCategory(key) {
         qty: 0,
         discount: 0
     }));
-    
+
+    renderCategoryHighlights(key);
     renderPointsTable();
     goToStep(2);
 }
@@ -740,6 +902,9 @@ function generateQuotation(fromHistory) {
         termsList.appendChild(li);
     });
     
+    // Render category-specific constant highlighted benefits (e.g. Independent House: 1.5 Years Full Warranty & Free Delivery)
+    renderCategoryHighlights(currentCategory);
+
     goToStep(3);
 
     // Save to History
@@ -759,7 +924,12 @@ function generateQuotation(fromHistory) {
                 address: address,
                 quoteno: quoteno,
                 date: dateVal,
-                units: units
+                units: units,
+                discount: parseFloat(document.getElementById('inp-discount').value) || 0,
+                ms1: ms1Pct,
+                ms2: ms2Pct,
+                ms3: ms3Pct,
+                terms: termsText
             }
         });
     }
@@ -1132,11 +1302,22 @@ const MATERIALS_CATALOG = [
 let materialItems = [];
 
 function selectMaterials() {
-    // Set date
-    const today = new Date();
-    const dd = String(today.getDate()).padStart(2,'0');
-    const mm = String(today.getMonth()+1).padStart(2,'0');
-    document.getElementById('mat-inp-date').value = `${today.getFullYear()}-${mm}-${dd}`;
+    const year = new Date().getFullYear();
+    const clientEl = document.getElementById('mat-inp-client');
+    const projEl = document.getElementById('mat-inp-project');
+    const addrEl = document.getElementById('mat-inp-address');
+    const quoteEl = document.getElementById('mat-inp-quoteno');
+    const discEl = document.getElementById('mat-inp-discount');
+    const termsEl = document.getElementById('mat-inp-terms');
+
+    if (clientEl) clientEl.value = '';
+    if (projEl) projEl.value = '';
+    if (addrEl) addrEl.value = '';
+    if (quoteEl) quoteEl.value = generateNextDocNo(`AE/MAT/${year}/`, 'materials');
+    if (discEl) discEl.value = '0';
+    if (termsEl && termsEl.defaultValue) termsEl.value = termsEl.defaultValue;
+
+    document.getElementById('mat-inp-date').value = getTodayDateStr();
     
     // Clone catalog items
     materialItems = MATERIALS_CATALOG.map(item => ({
@@ -1514,32 +1695,39 @@ function downloadMaterialsPDF() {
 // ==========================================================================
 let poItems = [];
 
-function openPOForm() {
-    const today = new Date().toISOString().split('T')[0];
-    const delDate = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
-
+function openPOForm(importMaterials) {
+    const year = new Date().getFullYear();
+    const noEl = document.getElementById('po-inp-no');
     const dateInput = document.getElementById('po-inp-date');
-    if (dateInput && !dateInput.value) dateInput.value = today;
-
     const delInput = document.getElementById('po-inp-delivery-date');
-    if (delInput && !delInput.value) delInput.value = delDate;
+    const refEl = document.getElementById('po-inp-ref');
+    const vendorEl = document.getElementById('po-inp-vendor');
+    const vendorAddrEl = document.getElementById('po-inp-vendor-address');
+    const vendorPhoneEl = document.getElementById('po-inp-vendor-phone');
+    const vendorGstinEl = document.getElementById('po-inp-vendor-gstin');
+    const delAddrEl = document.getElementById('po-inp-delivery-addr');
+    const payTermsEl = document.getElementById('po-inp-pay-terms');
+    const termsEl = document.getElementById('po-inp-terms');
 
-    if (poItems.length === 0) {
-        const activeMatItems = materialItems.filter(i => (i.qty || 0) > 0);
-        if (activeMatItems.length > 0) {
-            loadCurrentMaterialsIntoPO();
-        } else {
-            poItems = [
-                { name: 'FR PVC Copper Wire', spec: '1.5 sq mm, Red, 90m Coil', brand: 'Havells', unit: 'Coil', qty: 10 },
-                { name: 'FR PVC Copper Wire', spec: '2.5 sq mm, Red, 90m Coil', brand: 'Havells', unit: 'Coil', qty: 6 },
-                { name: 'Modular GI Concealed Box', spec: '8 Module, 18-Gauge Heavy Metal', brand: 'AMPEdge GI', unit: 'Pcs', qty: 20 },
-                { name: '1-Way Modular Switch', spec: '10A 240V, ISI Marked', brand: 'Preciton', unit: 'Pcs', qty: 50 },
-                { name: 'Single Pole MCB', spec: '16A C-Curve, 10kA Breaking Capacity', brand: 'Legrand', unit: 'Pcs', qty: 12 }
-            ];
-            renderPOItemsTable();
-            updatePOSummary();
-        }
+    // Fresh vendor/order fields every time PO section is opened from Home
+    if (noEl) noEl.value = generateNextDocNo(`AMP/PO/${year}/`, 'po');
+    if (dateInput) dateInput.value = getTodayDateStr();
+    if (delInput) delInput.value = getOffsetDateStr(7);
+    if (refEl) refEl.value = '';
+    if (vendorEl) vendorEl.value = '';
+    if (vendorAddrEl) vendorAddrEl.value = '';
+    if (vendorPhoneEl) vendorPhoneEl.value = '';
+    if (vendorGstinEl) vendorGstinEl.value = '';
+    if (delAddrEl && delAddrEl.defaultValue) delAddrEl.value = delAddrEl.defaultValue;
+    if (payTermsEl && payTermsEl.defaultValue) payTermsEl.value = payTermsEl.defaultValue;
+    if (termsEl && termsEl.defaultValue) termsEl.value = termsEl.defaultValue;
+
+    if (importMaterials) {
+        loadCurrentMaterialsIntoPO();
     } else {
+        poItems = [
+            { name: '', spec: '', brand: '', unit: 'Pcs', qty: 1 }
+        ];
         renderPOItemsTable();
         updatePOSummary();
     }
@@ -1547,8 +1735,7 @@ function openPOForm() {
 }
 
 function createPOFromCurrentMaterials() {
-    openPOForm();
-    loadCurrentMaterialsIntoPO();
+    openPOForm(true);
 }
 
 function loadCurrentMaterialsIntoPO() {
@@ -2153,15 +2340,25 @@ function openHistoryItem(id) {
         if (item.category && CATALOG[item.category]) {
             currentCategory = item.category;
             document.getElementById('badge-text').textContent = CATALOG[item.category].label;
+            const badgeIcon = document.querySelector('#selected-badge i');
+            if (badgeIcon && CATALOG[item.category].icon) {
+                badgeIcon.className = `fa-solid ${CATALOG[item.category].icon}`;
+            }
         }
         if (item.formData) {
-            if (item.formData.client) document.getElementById('inp-client').value = item.formData.client;
-            if (item.formData.project) document.getElementById('inp-project').value = item.formData.project;
-            if (item.formData.address) document.getElementById('inp-address').value = item.formData.address;
-            if (item.formData.quoteno) document.getElementById('inp-quoteno').value = item.formData.quoteno;
-            if (item.formData.date) document.getElementById('inp-date').value = item.formData.date;
-            if (item.formData.units) document.getElementById('inp-units').value = item.formData.units;
+            if (item.formData.client !== undefined) document.getElementById('inp-client').value = item.formData.client;
+            if (item.formData.project !== undefined) document.getElementById('inp-project').value = item.formData.project;
+            if (item.formData.address !== undefined) document.getElementById('inp-address').value = item.formData.address;
+            if (item.formData.quoteno !== undefined) document.getElementById('inp-quoteno').value = item.formData.quoteno;
+            if (item.formData.date !== undefined) document.getElementById('inp-date').value = item.formData.date;
+            if (item.formData.units !== undefined) document.getElementById('inp-units').value = item.formData.units;
+            if (item.formData.discount !== undefined && document.getElementById('inp-discount')) document.getElementById('inp-discount').value = item.formData.discount;
+            if (item.formData.ms1 !== undefined && document.getElementById('inp-ms1-pct')) document.getElementById('inp-ms1-pct').value = item.formData.ms1;
+            if (item.formData.ms2 !== undefined && document.getElementById('inp-ms2-pct')) document.getElementById('inp-ms2-pct').value = item.formData.ms2;
+            if (item.formData.ms3 !== undefined && document.getElementById('inp-ms3-pct')) document.getElementById('inp-ms3-pct').value = item.formData.ms3;
+            if (item.formData.terms !== undefined && document.getElementById('inp-terms')) document.getElementById('inp-terms').value = item.formData.terms;
         }
+        renderCategoryHighlights(currentCategory);
         if (item.items && Array.isArray(item.items)) {
             configItems = JSON.parse(JSON.stringify(item.items));
             renderPointsTable();
@@ -2271,15 +2468,38 @@ let docItems = [];
 
 function openCommercialDoc(type) {
     if (type) currentDocType = type;
-    const today = new Date().toISOString().split('T')[0];
-    const dueDate = new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0];
+    const year = new Date().getFullYear();
+
+    // Reset customer/order fields so previous customer data never leaks
+    const clearIds = [
+        'doc-inp-ref', 'doc-inp-client', 'doc-inp-address', 'doc-inp-phone',
+        'doc-inp-gstin', 'doc-inp-vehicle', 'doc-inp-supervisor',
+        'doc-inp-txn-id', 'doc-inp-received-amount', 'doc-inp-total-bill'
+    ];
+    clearIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    const discEl = document.getElementById('doc-inp-discount');
+    if (discEl) discEl.value = '0';
 
     const dateInp = document.getElementById('doc-inp-date');
-    if (dateInp && !dateInp.value) dateInp.value = today;
+    if (dateInp) dateInp.value = getTodayDateStr();
 
     const dueInp = document.getElementById('doc-inp-due-date');
-    if (dueInp && !dueInp.value) dueInp.value = dueDate;
+    if (dueInp) dueInp.value = getOffsetDateStr(15);
 
+    const termsEl = document.getElementById('doc-inp-terms');
+    if (termsEl && termsEl.defaultValue) termsEl.value = termsEl.defaultValue;
+
+    const noEl = document.getElementById('doc-inp-no');
+    if (noEl) {
+        const pfx = currentDocType === 'challan' ? `AMP/CH/${year}/` : currentDocType === 'receipt' ? `AMP/REC/${year}/` : `AMP/INV/${year}/`;
+        noEl.value = generateNextDocNo(pfx, currentDocType);
+    }
+
+    docItems = [];
     switchDocType(currentDocType);
     goToStep('doc-form');
 }
@@ -2312,7 +2532,7 @@ function switchDocType(type) {
         if (badgeTitle) badgeTitle.textContent = 'Commercial Bill / Tax Invoice';
         if (badge) { badge.style.color = '#38bdf8'; badge.style.borderColor = '#0284c7'; }
         if (lblNum) lblNum.textContent = 'Invoice / Bill Number';
-        if (inpNo && inpNo.value.startsWith('AMP/')) inpNo.value = 'AMP/INV/2026/001';
+        if (inpNo && inpNo.value.startsWith('AMP/')) inpNo.value = generateNextDocNo(`AMP/INV/${new Date().getFullYear()}/`, 'bill');
         if (lblDueDate) lblDueDate.textContent = 'Payment Due Date';
         if (fieldDueDate) fieldDueDate.style.display = 'block';
         if (lblClient) lblClient.textContent = 'Billed To (Client / Customer Name)';
@@ -2324,7 +2544,7 @@ function switchDocType(type) {
         if (badgeTitle) badgeTitle.textContent = 'Delivery / Work Challan';
         if (badge) { badge.style.color = '#fbbf24'; badge.style.borderColor = '#f59e0b'; }
         if (lblNum) lblNum.textContent = 'Challan Number';
-        if (inpNo && inpNo.value.startsWith('AMP/')) inpNo.value = 'AMP/CH/2026/001';
+        if (inpNo && inpNo.value.startsWith('AMP/')) inpNo.value = generateNextDocNo(`AMP/CH/${new Date().getFullYear()}/`, 'challan');
         if (lblDueDate) lblDueDate.textContent = 'Expected Delivery Date';
         if (fieldDueDate) fieldDueDate.style.display = 'block';
         if (lblClient) lblClient.textContent = 'Consignee / Client Site Name';
@@ -2336,7 +2556,7 @@ function switchDocType(type) {
         if (badgeTitle) badgeTitle.textContent = 'Official Payment Receipt';
         if (badge) { badge.style.color = '#34d399'; badge.style.borderColor = '#10b981'; }
         if (lblNum) lblNum.textContent = 'Receipt Number';
-        if (inpNo && inpNo.value.startsWith('AMP/')) inpNo.value = 'AMP/REC/2026/001';
+        if (inpNo && inpNo.value.startsWith('AMP/')) inpNo.value = generateNextDocNo(`AMP/REC/${new Date().getFullYear()}/`, 'receipt');
         if (fieldDueDate) fieldDueDate.style.display = 'none';
         if (lblClient) lblClient.textContent = 'Received From (Payer / Client Name)';
         if (tableSection) tableSection.style.display = 'none';
@@ -2823,37 +3043,38 @@ function downloadCommercialDocPDF() {
 let electricianItems = []; // { name, room, unit, qty, wireSize, conduitSpec }
 
 function openElectricianModule() {
-    const today = new Date().toISOString().split('T')[0];
-    const targetDate = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
+    const year = new Date().getFullYear();
 
+    // Reset form fields so previous customer/project data never persists
+    const woNoEl = document.getElementById('elec-inp-wo-no');
     const dateInput = document.getElementById('elec-inp-date');
-    if (dateInput && !dateInput.value) dateInput.value = today;
-
     const targetInput = document.getElementById('elec-inp-target-date');
-    if (targetInput && !targetInput.value) targetInput.value = targetDate;
+    const projEl = document.getElementById('elec-inp-project');
+    const addrEl = document.getElementById('elec-inp-address');
+    const contractorEl = document.getElementById('elec-inp-contractor');
+    const phoneEl = document.getElementById('elec-inp-phone');
+    const supEl = document.getElementById('elec-inp-supervisor');
+    const instrEl = document.getElementById('elec-inp-instructions');
+    const statusEl = document.getElementById('elec-parse-status');
+    const selEl = document.getElementById('elec-history-select');
+
+    if (woNoEl) woNoEl.value = generateNextDocNo(`AMP/WO/${year}/`, 'workorder');
+    if (dateInput) dateInput.value = getTodayDateStr();
+    if (targetInput) targetInput.value = getOffsetDateStr(14);
+    if (projEl) projEl.value = '';
+    if (addrEl) addrEl.value = '';
+    if (contractorEl) contractorEl.value = '';
+    if (phoneEl) phoneEl.value = '';
+    if (supEl && supEl.defaultValue) supEl.value = supEl.defaultValue;
+    if (instrEl && instrEl.defaultValue) instrEl.value = instrEl.defaultValue;
+    if (statusEl) { statusEl.style.display = 'none'; statusEl.innerHTML = ''; }
+    if (selEl) selEl.value = '';
 
     populateHistoryDropdown();
 
-    if (electricianItems.length === 0) {
-        // Try importing from active service configuration if any active items
-        const activeItems = configItems.filter(i => (i.qty || 0) > 0);
-        if (activeItems.length > 0) {
-            loadFromCurrentActiveConfig();
-        } else {
-            // Default starter template
-            electricianItems = [
-                { name: 'Master Bedroom — AC Power Point (16A)', room: 'Master Bedroom', unit: 'Point', qty: 1, wireSize: '4.0 mm²', conduitSpec: 'Dedicated 20A MCB, 25mm Conduit' },
-                { name: 'Master Bedroom — Ceiling Fan Points', room: 'Master Bedroom', unit: 'Point', qty: 2, wireSize: '1.0 mm²', conduitSpec: '6A Lighting Loop, 20mm Conduit' },
-                { name: 'Master Bedroom — Ceiling Light Points', room: 'Master Bedroom', unit: 'Point', qty: 4, wireSize: '1.0 mm²', conduitSpec: '6A Lighting Loop, 20mm Conduit' },
-                { name: 'Living Room — 5A Socket Outlet (TV/Router)', room: 'Living Room', unit: 'Point', qty: 3, wireSize: '1.5 mm²', conduitSpec: '10A Utility Loop, 20mm Conduit' },
-                { name: 'Kitchen — Refrigerator Socket (16A)', room: 'Kitchen', unit: 'Point', qty: 1, wireSize: '2.5 mm²', conduitSpec: '16A Power Circuit, 20mm Conduit' },
-                { name: 'Toilet 1 — Geyser Point (25L)', room: 'Toilet 1', unit: 'Point', qty: 1, wireSize: '4.0 mm²', conduitSpec: 'Dedicated 20A MCB, 20mm Conduit' }
-            ];
-            renderElectricianTable();
-        }
-    } else {
-        renderElectricianTable();
-    }
+    // Always start fresh when opened from Home
+    electricianItems = [];
+    renderElectricianTable();
 
     goToStep('elec-form');
 }
@@ -3842,22 +4063,40 @@ let summaryItems = [];
 let summaryMeta = {};
 
 function openSummaryModule() {
-    const today = new Date().toISOString().split('T')[0];
+    const year = new Date().getFullYear();
+
+    // Always start with clean form fields so old customer data never persists
+    const clientEl = document.getElementById('summary-inp-client');
+    const projEl = document.getElementById('summary-inp-project');
+    const addrEl = document.getElementById('summary-inp-address');
+    const quoteEl = document.getElementById('summary-inp-quoteno');
     const dateInput = document.getElementById('summary-inp-date');
-    if (dateInput && !dateInput.value) dateInput.value = today;
+    const unitsEl = document.getElementById('summary-inp-units');
+    const ms1El = document.getElementById('summary-inp-ms1');
+    const ms2El = document.getElementById('summary-inp-ms2');
+    const ms3El = document.getElementById('summary-inp-ms3');
+    const termsEl = document.getElementById('summary-inp-terms');
+    const statusEl = document.getElementById('summary-parse-status');
+    const selEl = document.getElementById('summary-history-select');
+
+    if (clientEl) clientEl.value = '';
+    if (projEl) projEl.value = '';
+    if (addrEl) addrEl.value = '';
+    if (quoteEl) quoteEl.value = generateNextDocNo(`AE/QT/${year}/`, 'summary3p');
+    if (dateInput) dateInput.value = getTodayDateStr();
+    if (unitsEl) unitsEl.value = '1';
+    if (ms1El) ms1El.value = '40';
+    if (ms2El) ms2El.value = '30';
+    if (ms3El) ms3El.value = '30';
+    if (termsEl && termsEl.defaultValue) termsEl.value = termsEl.defaultValue;
+    if (statusEl) { statusEl.style.display = 'none'; statusEl.innerHTML = ''; }
+    if (selEl) selEl.value = '';
 
     populateSummaryHistoryDropdown();
 
-    if (summaryItems.length === 0) {
-        const activeItems = configItems.filter(i => (i.qty || 0) > 0);
-        if (activeItems.length > 0) {
-            loadSummaryFromCurrentActiveConfig();
-        } else {
-            renderSummaryPointsTable();
-        }
-    } else {
-        renderSummaryPointsTable();
-    }
+    summaryItems = [];
+    summaryMeta = {};
+    renderSummaryPointsTable();
 
     goToStep('summary-form');
 }

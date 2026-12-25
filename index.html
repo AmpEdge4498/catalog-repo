@@ -217,19 +217,19 @@
                 <div class="client-form-grid">
                     <div class="form-field">
                         <label>Client Name</label>
-                        <input type="text" id="inp-client" value="Sun Construction" placeholder="Enter client name">
+                        <input type="text" id="inp-client" value="" placeholder="Enter client name">
                     </div>
                     <div class="form-field">
                         <label>Project Title</label>
-                        <input type="text" id="inp-project" value="G+4 Residential Apartment" placeholder="Enter project name">
+                        <input type="text" id="inp-project" value="" placeholder="Enter project name">
                     </div>
                     <div class="form-field">
                         <label>Site Address</label>
-                        <input type="text" id="inp-address" value="Howrah, West Bengal" placeholder="Enter site location">
+                        <input type="text" id="inp-address" value="" placeholder="Enter site location">
                     </div>
                     <div class="form-field">
                         <label>Quotation Number</label>
-                        <input type="text" id="inp-quoteno" value="AE/QT/2026/089" placeholder="e.g. AE/QT/2026/089">
+                        <input type="text" id="inp-quoteno" value="" placeholder="e.g. AE/QT/2026/001">
                     </div>
                     <div class="form-field">
                         <label>Date</label>
@@ -241,6 +241,9 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Category Constant Highlights Preview (e.g. Independent House) -->
+            <div id="category-highlights-preview" style="display:none;margin-bottom:18px;"></div>
 
             <!-- Points Configuration -->
             <div class="config-section">
@@ -378,17 +381,18 @@
                             <p>Detailed point allocation schedule, commercial assessment and Terms of Agreement</p>
                         </div>
                         <div class="pdf-meta-grid">
-                            <div class="pdf-meta-card"><span class="pdf-meta-label">PREPARED FOR</span><span class="pdf-meta-value highlight" id="pdf-client">Sun Construction</span></div>
-                            <div class="pdf-meta-card"><span class="pdf-meta-label">PROJECT NAME</span><span class="pdf-meta-value" id="pdf-project">G+4 Residential Apartment</span></div>
-                            <div class="pdf-meta-card"><span class="pdf-meta-label">SITE ADDRESS</span><span class="pdf-meta-value" id="pdf-address">Howrah, West Bengal</span></div>
-                            <div class="pdf-meta-card"><span class="pdf-meta-label">QUOTATION NO.</span><span class="pdf-meta-value mono" id="pdf-quoteno">AE/QT/2026/089</span></div>
-                            <div class="pdf-meta-card"><span class="pdf-meta-label">DATE OF ISSUE</span><span class="pdf-meta-value" id="pdf-date">July 31, 2026</span></div>
+                            <div class="pdf-meta-card"><span class="pdf-meta-label">PREPARED FOR</span><span class="pdf-meta-value highlight" id="pdf-client">—</span></div>
+                            <div class="pdf-meta-card"><span class="pdf-meta-label">PROJECT NAME</span><span class="pdf-meta-value" id="pdf-project">—</span></div>
+                            <div class="pdf-meta-card"><span class="pdf-meta-label">SITE ADDRESS</span><span class="pdf-meta-value" id="pdf-address">—</span></div>
+                            <div class="pdf-meta-card"><span class="pdf-meta-label">QUOTATION NO.</span><span class="pdf-meta-value mono" id="pdf-quoteno">—</span></div>
+                            <div class="pdf-meta-card"><span class="pdf-meta-label">DATE OF ISSUE</span><span class="pdf-meta-value" id="pdf-date">—</span></div>
                             <div class="pdf-meta-card"><span class="pdf-meta-label">TOTAL UNITS</span><span class="pdf-meta-value" id="pdf-units">1 Unit</span></div>
                         </div>
                         <div class="pdf-summary-box">
                             <h3>1. Executive Summary</h3>
                             <p>AMPEdge Solution is pleased to submit this proposal for the complete electrical point wiring and installation labour for the upcoming construction project. Our proposed model ensures strict compliance with IS 732, IS 3043, and National Electrical Code guidelines, high quality workmanship, and transparent billing.</p>
                         </div>
+                        <div id="pdf-cover-highlights" style="display:none;margin-top:14px;"></div>
                     </div>
                     <div class="pdf-page-footer"><span>AMPEdge Solution | Powering the Edge of Tomorrow.</span><span>Page 1 of 3</span></div>
                 </div>
@@ -424,6 +428,7 @@
                             <div class="pdf-validity-box"><strong>Proposal Validity:</strong> 30 Days from date of issue (Valid until <span id="pdf-validity">—</span>).</div>
                         </div>
                     </div>
+                    <div id="pdf-terms-highlights" style="display:none;margin-top:12px;"></div>
 
                     <div class="pdf-section-strip sig-strip"><h2>4. ACCEPTANCE & WORK ORDER AUTHORIZATION</h2></div>
                     <div class="pdf-sig-grid">
@@ -440,7 +445,7 @@
                         </div>
                         <div class="pdf-sig-card">
                             <h4>ACCEPTED & CONFIRMED BY</h4>
-                            <p class="sig-company" id="pdf-sig-client">Sun Construction</p>
+                            <p class="sig-company" id="pdf-sig-client">—</p>
                             <p class="sig-dept">Client Approval & Work Order Stamp</p>
                             <div class="sig-stamp empty"></div>
                             <div class="sig-line"></div>
@@ -745,7 +750,7 @@
                 <div class="client-form-grid" style="grid-template-columns:repeat(4,1fr);">
                     <div class="form-field">
                         <label>PO Number</label>
-                        <input type="text" id="po-inp-no" value="AMP/PO/2026/001">
+                        <input type="text" id="po-inp-no" value="" placeholder="e.g. AMP/PO/2026/001">
                     </div>
                     <div class="form-field">
                         <label>PO Issue Date</label>
@@ -757,25 +762,25 @@
                     </div>
                     <div class="form-field">
                         <label>Quotation / Proforma Ref</label>
-                        <input type="text" id="po-inp-ref" value="QTN-2026/894" placeholder="Vendor quotation ref">
+                        <input type="text" id="po-inp-ref" value="" placeholder="Vendor quotation ref">
                     </div>
                 </div>
                 <div class="client-form-grid" style="grid-template-columns:1.5fr 1.5fr 1fr 1fr;margin-top:14px;">
                     <div class="form-field">
                         <label>Vendor / Supplier Name</label>
-                        <input type="text" id="po-inp-vendor" value="M/S Eastern Electrical Traders" placeholder="Enter supplier / distributor firm name">
+                        <input type="text" id="po-inp-vendor" value="" placeholder="Enter supplier / distributor firm name">
                     </div>
                     <div class="form-field">
                         <label>Vendor Billing Address</label>
-                        <input type="text" id="po-inp-vendor-address" value="Ezra Street, Electrical Market, Kolkata - 700001" placeholder="Enter supplier address">
+                        <input type="text" id="po-inp-vendor-address" value="" placeholder="Enter supplier address">
                     </div>
                     <div class="form-field">
                         <label>Vendor Phone / WhatsApp</label>
-                        <input type="text" id="po-inp-vendor-phone" value="+91 98311 23456" placeholder="Supplier phone">
+                        <input type="text" id="po-inp-vendor-phone" value="" placeholder="Supplier phone">
                     </div>
                     <div class="form-field">
                         <label>Vendor GSTIN</label>
-                        <input type="text" id="po-inp-vendor-gstin" value="19AAACE1234F1Z5" placeholder="Supplier GST number">
+                        <input type="text" id="po-inp-vendor-gstin" value="" placeholder="Supplier GST number">
                     </div>
                 </div>
                 <div class="client-form-grid" style="grid-template-columns:1.5fr 1fr 1fr;margin-top:14px;">
@@ -911,7 +916,7 @@
                 <div class="client-form-grid" style="grid-template-columns:repeat(4,1fr);">
                     <div class="form-field">
                         <label id="doc-lbl-num">Document / Bill No</label>
-                        <input type="text" id="doc-inp-no" value="AMP/INV/2026/001">
+                        <input type="text" id="doc-inp-no" value="" placeholder="e.g. AMP/INV/2026/001">
                     </div>
                     <div class="form-field">
                         <label>Issue Date</label>
@@ -923,22 +928,22 @@
                     </div>
                     <div class="form-field">
                         <label>Reference / PO / Order No</label>
-                        <input type="text" id="doc-inp-ref" value="WO-2026/045" placeholder="Work Order / Ref">
+                        <input type="text" id="doc-inp-ref" value="" placeholder="Work Order / Ref">
                     </div>
                 </div>
 
                 <div class="client-form-grid" style="grid-template-columns:1.5fr 1.5fr 1fr 1fr;margin-top:14px;">
                     <div class="form-field">
                         <label id="doc-lbl-client">Client / Customer / Consignee Name</label>
-                        <input type="text" id="doc-inp-client" value="Sun Construction &amp; Developers" placeholder="Client Name">
+                        <input type="text" id="doc-inp-client" value="" placeholder="Client Name">
                     </div>
                     <div class="form-field">
                         <label>Site / Billing Address</label>
-                        <input type="text" id="doc-inp-address" value="Salt Lake Sector V, Kolkata - 700091" placeholder="Address">
+                        <input type="text" id="doc-inp-address" value="" placeholder="Address">
                     </div>
                     <div class="form-field">
                         <label>Contact / Phone</label>
-                        <input type="text" id="doc-inp-phone" value="+91 98310 98765" placeholder="Phone">
+                        <input type="text" id="doc-inp-phone" value="" placeholder="Phone">
                     </div>
                     <div class="form-field">
                         <label>Client GSTIN <span class="hint">(Optional)</span></label>
@@ -950,11 +955,11 @@
                 <div id="doc-challan-extra-fields" class="client-form-grid" style="grid-template-columns:1fr 1fr 1.5fr;margin-top:14px;display:none;">
                     <div class="form-field">
                         <label>Dispatched Via / Vehicle No</label>
-                        <input type="text" id="doc-inp-vehicle" value="WB-11-AB-4589 (Tata Ace)" placeholder="Vehicle No">
+                        <input type="text" id="doc-inp-vehicle" value="" placeholder="Vehicle No">
                     </div>
                     <div class="form-field">
                         <label>Driver / Supervisor Name &amp; Contact</label>
-                        <input type="text" id="doc-inp-supervisor" value="Raju Shaw (+91 98300 44556)" placeholder="Supervisor / Driver">
+                        <input type="text" id="doc-inp-supervisor" value="" placeholder="Supervisor / Driver">
                     </div>
                     <div class="form-field">
                         <label>Dispatch Purpose / Remarks</label>
@@ -966,7 +971,7 @@
                 <div id="doc-receipt-extra-fields" class="client-form-grid" style="grid-template-columns:1.5fr 1fr 1.5fr 1fr;margin-top:14px;display:none;">
                     <div class="form-field">
                         <label style="color:#10b981;font-weight:700;">Amount Received (&#8377;)</label>
-                        <input type="number" id="doc-inp-received-amount" value="25000" min="0" oninput="recalcReceipt()" style="color:#10b981;font-weight:700;font-size:1.15rem;">
+                        <input type="number" id="doc-inp-received-amount" value="" min="0" placeholder="Enter amount received" oninput="recalcReceipt()" style="color:#10b981;font-weight:700;font-size:1.15rem;">
                     </div>
                     <div class="form-field">
                         <label>Payment Mode</label>
@@ -979,11 +984,11 @@
                     </div>
                     <div class="form-field">
                         <label>Transaction ID / UTR / Cheque No</label>
-                        <input type="text" id="doc-inp-txn-id" value="UPI/9874600265/20261009/8841" placeholder="Txn ID / UTR / Cheque No">
+                        <input type="text" id="doc-inp-txn-id" value="" placeholder="Txn ID / UTR / Cheque No">
                     </div>
                     <div class="form-field">
                         <label>Total Bill Amount (&#8377;)</label>
-                        <input type="number" id="doc-inp-total-bill" value="35000" min="0" oninput="recalcReceipt()">
+                        <input type="number" id="doc-inp-total-bill" value="" min="0" placeholder="Enter total bill amount" oninput="recalcReceipt()">
                     </div>
                 </div>
             </div>
@@ -1282,7 +1287,7 @@
                 <div class="client-form-grid" style="grid-template-columns:repeat(4,1fr);">
                     <div class="form-field">
                         <label>Work Order / Sheet No</label>
-                        <input type="text" id="elec-inp-wo-no" value="AMP/WO/2026/001">
+                        <input type="text" id="elec-inp-wo-no" value="" placeholder="e.g. AMP/WO/2026/001">
                     </div>
                     <div class="form-field">
                         <label>Issue Date</label>
@@ -1298,19 +1303,19 @@
                     </div>
                     <div class="form-field">
                         <label>Project / Site Name</label>
-                        <input type="text" id="elec-inp-project" value="G+4 Residential Apartment" placeholder="Project name">
+                        <input type="text" id="elec-inp-project" value="" placeholder="Project name">
                     </div>
                     <div class="form-field">
                         <label>Site Location / Address</label>
-                        <input type="text" id="elec-inp-address" value="West Bauria, Howrah" placeholder="Site address">
+                        <input type="text" id="elec-inp-address" value="" placeholder="Site address">
                     </div>
                     <div class="form-field">
                         <label>Electrician / Lead Wireman</label>
-                        <input type="text" id="elec-inp-contractor" value="Mr. Rajesh Kumar (Lead Wireman)" placeholder="Electrician name">
+                        <input type="text" id="elec-inp-contractor" value="" placeholder="Electrician name">
                     </div>
                     <div class="form-field">
                         <label>Electrician Contact Phone</label>
-                        <input type="text" id="elec-inp-phone" value="+91 98300 00000" placeholder="Contact number">
+                        <input type="text" id="elec-inp-phone" value="" placeholder="Contact number">
                     </div>
                 </div>
             </div>
@@ -1453,7 +1458,7 @@
                     </div>
                     <div class="form-field">
                         <label>Quotation Number</label>
-                        <input type="text" id="summary-inp-quoteno" value="AE/QT/2026/801">
+                        <input type="text" id="summary-inp-quoteno" value="" placeholder="e.g. AE/QT/2026/001">
                     </div>
                     <div class="form-field">
                         <label>Quotation Date</label>
@@ -1580,6 +1585,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=20261113_MULTICLIENT_V8"></script>
+    <script src="app.js?v=20261225_ISOLATION_HOUSE_HIGHLIGHTS_V9"></script>
 </body>
 </html>
