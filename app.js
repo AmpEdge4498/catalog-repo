@@ -407,6 +407,73 @@ const CATALOG = {
             { name: "Heavy Duty PVC Conduit Laying", unit: "Sq.Ft", rate: 8 },
             { name: "Concealer PVC Conduit Pipe Laying", unit: "Sq.Ft", rate: 7 },
         ]
+    },
+    cctv: {
+        label: "CCTV Installation & Security",
+        icon: "fa-video",
+        defaultUnits: 1,
+        items: [
+            // Cameras — Analog HD
+            { name: "2MP HD Dome Camera (Indoor, IR Night Vision)", unit: "Nos", rate: 1500 },
+            { name: "2MP HD Bullet Camera (Outdoor, Weatherproof IR)", unit: "Nos", rate: 1700 },
+            { name: "2MP Audio / ColorVu Night-Vision Camera (Indoor/Outdoor)", unit: "Nos", rate: 2100 },
+            { name: "4MP / 5MP HD Dome / Bullet Camera", unit: "Nos", rate: 2600 },
+            // Cameras — IP / PoE & Smart
+            { name: "2MP IP PoE Dome Camera (Indoor, Network)", unit: "Nos", rate: 2500 },
+            { name: "2MP IP PoE Bullet Camera (Outdoor, Weatherproof)", unit: "Nos", rate: 2800 },
+            { name: "4MP IP PoE Dome / Bullet Camera (Color / Audio)", unit: "Nos", rate: 3800 },
+            { name: "Wi-Fi Smart PTZ / 360\u00B0 Camera (Standalone)", unit: "Nos", rate: 2400 },
+            { name: "Motorized PTZ Speed Dome Camera (Outdoor Long-Range)", unit: "Nos", rate: 12500 },
+            // Recorders & Surveillance Storage
+            { name: "4-Channel HD DVR (1080p / 4K Supported)", unit: "Nos", rate: 4200 },
+            { name: "8-Channel HD DVR", unit: "Nos", rate: 6200 },
+            { name: "16-Channel HD DVR", unit: "Nos", rate: 11500 },
+            { name: "4-Channel IP NVR", unit: "Nos", rate: 5000 },
+            { name: "8-Channel IP NVR", unit: "Nos", rate: 7800 },
+            { name: "16-Channel IP NVR", unit: "Nos", rate: 14500 },
+            { name: "Surveillance Hard Disk \u2014 1 TB (WD Purple / Seagate Skyhawk)", unit: "Nos", rate: 4000 },
+            { name: "Surveillance Hard Disk \u2014 2 TB (WD Purple / Seagate Skyhawk)", unit: "Nos", rate: 5800 },
+            { name: "Surveillance Hard Disk \u2014 4 TB (WD Purple / Seagate Skyhawk)", unit: "Nos", rate: 8800 },
+            { name: "High-Endurance MicroSD Card (128 GB for Wi-Fi Camera)", unit: "Nos", rate: 950 },
+            // Power Supply, PoE & Networking
+            { name: "4-Channel SMPS Power Supply (12V 5A Metal Box)", unit: "Nos", rate: 750 },
+            { name: "8-Channel SMPS Power Supply (12V 10A Metal Box)", unit: "Nos", rate: 1150 },
+            { name: "16-Channel SMPS Power Supply (12V 20A Metal Box)", unit: "Nos", rate: 1950 },
+            { name: "4-Port PoE Switch (with Uplink)", unit: "Nos", rate: 2200 },
+            { name: "8-Port PoE Switch (with Uplink)", unit: "Nos", rate: 4200 },
+            { name: "16-Port PoE Switch (Gigabit Uplink)", unit: "Nos", rate: 10500 },
+            { name: "Wi-Fi Router / Range Extender (Remote Viewing)", unit: "Nos", rate: 1800 },
+            { name: "Surge Protector / Power Extension Board (PDU)", unit: "Nos", rate: 650 },
+            { name: "Offline UPS Backup (600VA for DVR/NVR & Router)", unit: "Nos", rate: 2600 },
+            // Cabling, Conduits & Connectors
+            { name: "3+1 Coaxial CCTV Cable (Pure Copper)", unit: "Mtr", rate: 25 },
+            { name: "Cat6 UTP Network Cable (Pure Copper for IP/PoE)", unit: "Mtr", rate: 32 },
+            { name: "Outdoor Weatherproof / Armoured Cat6 Cable", unit: "Mtr", rate: 55 },
+            { name: "BNC & DC Connector Pair (Copper / Gold Pin)", unit: "Set", rate: 45 },
+            { name: "RJ45 Shielded Connectors & Boot (IP System)", unit: "Nos", rate: 25 },
+            { name: "4x4 Weatherproof PVC Camera Junction Box", unit: "Nos", rate: 60 },
+            { name: "20mm / 25mm PVC Conduit Pipe / Casing-Capping", unit: "Mtr", rate: 30 },
+            { name: "HDMI / VGA Cable (Display Connection, 1.5m\u20135m)", unit: "Nos", rate: 350 },
+            { name: "Patch Cord / LAN Jumper Cable (1m\u20132m)", unit: "Nos", rate: 150 },
+            // Mounting, Rack & Display
+            { name: "Camera Wall / L-Bend / Pole Mount Bracket", unit: "Nos", rate: 250 },
+            { name: "Wall-Mount Network Rack \u2014 4U (Lockable with Tray)", unit: "Nos", rate: 2000 },
+            { name: "Wall-Mount Network Rack \u2014 6U / 9U (Lockable with Fan & PDU)", unit: "Nos", rate: 3800 },
+            { name: "LED Monitor \u2014 19\" / 22\" (HD Live View Display)", unit: "Nos", rate: 6500 },
+            { name: "Monitor Wall Mount Bracket", unit: "Nos", rate: 450 },
+            // Installation Labour, Setup & Commissioning
+            { name: "Wired HD / Analog Camera Installation & Alignment", unit: "Camera", rate: 500 },
+            { name: "Wired IP / PoE Camera Installation & IP Configuration", unit: "Camera", rate: 750 },
+            { name: "Wi-Fi / Standalone Camera Mounting & App Setup", unit: "Camera", rate: 350 },
+            { name: "PTZ Camera Installation & Preset Calibration", unit: "Camera", rate: 1500 },
+            { name: "Cable Laying & Routing (Open / Clip / Surface Casing)", unit: "Mtr", rate: 12 },
+            { name: "Concealed Wall Chasing / Conduit Pipe Laying (CCTV)", unit: "Mtr", rate: 25 },
+            { name: "Concrete Core Drilling / High-Height Mounting Charge", unit: "Job", rate: 250 },
+            { name: "DVR / NVR Rack Setup, HDD Formatting & Recording Rules", unit: "Set", rate: 800 },
+            { name: "Mobile App, Live View & Router Remote Access Setup", unit: "Set", rate: 600 },
+            { name: "Full System Testing, Angle Fine-Tuning & Client Training", unit: "Set", rate: 500 },
+            { name: "Annual Maintenance Contract (AMC) \u2014 Per Camera (Optional)", unit: "Camera", rate: 600 },
+        ]
     }
 };
 
@@ -637,6 +704,17 @@ function selectCategory(key) {
             if (!/free delivery/i.test(baseTerms)) {
                 baseTerms += '\n• Delivery: Free Delivery on Materials Purchase.';
             }
+        } else if (key === 'cctv') {
+            baseTerms = [
+                '• Equipment & Material Warranty: Standard OEM manufacturer warranty applies on cameras, DVR/NVR, HDD, PoE switch, and SMPS (physical, lightning, water ingress, or voltage-surge damage excluded).',
+                '• Installation Workmanship Warranty: 12-Month warranty on cabling termination, mounting, and installation workmanship.',
+                '• Cabling & Conduit Billing: Quoted cable & conduit quantities are estimated; final billing will be based on actual meters laid and jointly measured at site.',
+                '• Power & Internet Requirement: Active 230V AC power point near DVR/NVR/rack and stable broadband internet router (for remote mobile viewing) to be provided by the client.',
+                '• Mobile Viewing & Configuration: Live viewing app setup on up to 2 mobile devices included at handover. Recording retention depends on HDD capacity, camera resolution, and motion/continuous settings.',
+                '• Additional Civil / High-Height Work: Scaffolding, ladder beyond 12 ft, concealed wall chasing, or concrete core drilling beyond quoted scope will be charged extra as applicable.',
+                '• Testing & Handover: Complete camera angle alignment, recording playback test, night-vision check, and basic user training included.',
+                '• Statutory Taxes: GST (18% standard on CCTV hardware/services) extra as applicable.'
+            ].join('\n');
         }
         termsEl.value = baseTerms;
     }
